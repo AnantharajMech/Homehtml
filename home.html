@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosfit Login</title>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-auth-compat.js"></script>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #121212; color: white; }
+        .box { background: #1e1e1e; padding: 30px; border-radius: 15px; width: 300px; text-align: center; border: 1px solid #00ffcc; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; }
+        button { width: 100%; padding: 12px; background: #00ffcc; color: black; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Cosfit</h2>
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p style="font-size: 12px; margin-top: 15px; color: #888;" onclick="signup()">புதிய கணக்கு உருவாக்க கிளிக் செய்க</p>
+    </div>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBvD-i0yV6u6iV6u6iV6u6iV6u6iV6u6iV6", // உங்கள் ரகசிய சாவி
+        authDomain: "cosfit-4395b.firebaseapp.com",
+        projectId: "cosfit-4395b",
+        storageBucket: "cosfit-4395b.firebasestorage.app",
+        messagingSenderId: "821360181518",
+        appId: "1:821360181518:android:3e0205c069273577d24276"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    function login() {
+        const e = document.getElementById('email').value;
+        const p = document.getElementById('password').value;
+        auth.signInWithEmailAndPassword(e, p)
+            .then(() => { window.location.href = "home.html"; }) // இங்கேதான் உங்கள் பழைய ஆப் திறக்கும்
+            .catch(err => alert("தவறு: " + err.message));
+    }
+
+    function signup() {
+        const e = document.getElementById('email').value;
+        const p = document.getElementById('password').value;
+        auth.createUserWithEmailAndPassword(e, p)
+            .then(() => { alert("கணக்கு உருவாக்கப்பட்டது! இப்போது Login செய்யவும்."); })
+            .catch(err => alert("தவறு: " + err.message));
+    }
+</script>
+</body>
+</html>
